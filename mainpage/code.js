@@ -65,5 +65,6 @@ const loopmain = setInterval(() => {
         }
         score = 0
         scoretext.textContent = score
+        highscoretext.textContent = highscore
     }
 }, (1000/tps))
