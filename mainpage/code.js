@@ -9,6 +9,7 @@ const l4 = document.querySelector('#line4')
 const tps = 12;
 
 const lines = [l1, l2, l3, l4]
+const objl = [document.querySelector('#objl1'),document.querySelector('#objl2'),document.querySelector('#objl3'),document.querySelector('#objl4')]
 let curs = 0
 
 but.addEventListener("click", () => {
@@ -34,12 +35,19 @@ document.addEventListener('keydown', (event) => {
     console.log(lines)
 });
 
-const ful = "\nXXXXXX";
-const Em = "\nOOOOOO";
+const ful = "\nX";
+const Em = "\nO";
 
 const loopmain = setInterval(() => {
-for (let i = 0;i < lines.length; i++) {
+for (let i = 0;i < lines.length; i++) {//sets char spots to blank
     lines[i].textContent = Em;
 }
 lines[curs].textContent = ful;
+for (let i = 0;i < lines.length; i++) {//sets obj spots
+    let text = '';
+    for (let v = 0;v < 10; v++) {
+        text += O;
+    }
+    lines[i].textContent = text;
+}
 }, (1000/tps))
