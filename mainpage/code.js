@@ -53,7 +53,7 @@ const loopmain = setInterval(() => {
             if (i == obj[v]) {
                 text += '🟥';
             } else {
-                if (i == 1 && curs == v) {
+                if (v == 1 && curs == i) {
                     text += '⬛';
                 }else{
                 text += '⬜';
