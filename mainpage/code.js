@@ -9,7 +9,7 @@ const l4 = document.querySelector('#line4')
 const tps = 12;
 
 const lines = {0: l1, 1: l2, 2: l3, 3: l4}
-const curs = 0
+let curs = 0
 
 but.addEventListener("click", () => {
     text.textContent = "but hit";
@@ -24,10 +24,10 @@ document.addEventListener('keydown', (event) => {
         console.log('user hit key');
     }
     text.textContent = event.key
-    if (event.key = ArrowDown) {
-        curs = ((curs - 1)%4)
+    if (event.key === 'ArrowDown') {
+        curs = ((curs - 1 + 4) % 4)
     }
-    if (event.key = ArrowUp) {
+    if (event.key === 'ArrowUp') {
         curs = ((curs + 1)%4)
     }
 });
