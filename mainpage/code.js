@@ -20,7 +20,7 @@ but.addEventListener("click", () => {
 document.addEventListener('keydown', (event) => {
     console.log('key preesed ',event.key);
     console.log('physical key code ', event.code);
-    if (event.key === 'enter') {
+    if (event.key === 'Enter') {
         console.log('user hit key');
     }
     text.textContent = event.key
@@ -30,6 +30,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowUp') {
         curs = ((curs + 1)%4);
     }
+    console.log(curs)
 });
 
 const ful = "XXXXXX";
