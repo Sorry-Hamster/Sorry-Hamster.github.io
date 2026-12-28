@@ -36,8 +36,8 @@ document.addEventListener('keydown', (event) => {
     console.log(lines)
 });
 
-const ful = "\nX";
-const Em = "\nO";
+const ful = "\n⬛";
+const Em = "\n⬜";
 
 let tracker = 0
 
@@ -51,9 +51,9 @@ const loopmain = setInterval(() => {
         let text = '';
         for (let v = 0;v < 10; v++) {
             if (i == obj[v]) {
-                text += 'X';
+                text += '🟥';
             } else {
-                text += 'O';
+                text += '⬜';
             }
         }
         objl[i].textContent = text;
