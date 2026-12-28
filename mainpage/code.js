@@ -8,7 +8,6 @@ const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
 const tps = 4;//how fast things move
 
-const lines = [l1, l2, l3, l4]
 let obj = [0,0,1,2,2,2,3,3,3,0]
 const objl = [document.querySelector('#objl1'),document.querySelector('#objl2'),document.querySelector('#objl3'),document.querySelector('#objl4')]
 let curs = 0
@@ -40,13 +39,10 @@ const ful = "\n⬛";
 const Em = "\n⬜";
 
 let tracker = 0
+let score = 0
 
 const loopmain = setInterval(() => {
     tracker += 1 ;
-    for (let i = 0;i < lines.length; i++) {//sets char spots to blank
-        lines[i].textContent = Em;
-    }
-    lines[curs].textContent = ful;
     for (let i = 0;i < lines.length; i++) {//sets obj spots
         let text = '';
         for (let v = 0;v < 10; v++) {
@@ -71,7 +67,11 @@ const loopmain = setInterval(() => {
     }
     if ((tracker % 4)===1) {
         obj[obj.length-1] = Math.floor(Math.random() * 4)
+        score += 1
     }else{
         obj[obj.length-1] = -1
+    }
+    if (obj[1] == curs) {
+        score = 0
     }
 }, (1000/tps))
