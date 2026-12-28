@@ -36,8 +36,8 @@ const ful = "XXXXXX";
 const Em = "OOOOOO";
 
 const loopmain = setInterval(() => {
-for (let key = 0;i < lines.length; i++) {
-    lines[key].textContent = Em;
+for (let i = 0;i < lines.length; i++) {
+    lines[i].textContent = Em;
 }
 lines[curs].textContent = ful;
 }, (1000/tps))
