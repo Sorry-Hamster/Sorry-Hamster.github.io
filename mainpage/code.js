@@ -6,7 +6,7 @@ const l1 = document.querySelector('#line1')
 const l2 = document.querySelector('#line2')
 const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
-const tps = 12;
+const tps = 4;//how fast things move
 
 const lines = [l1, l2, l3, l4]
 let obj = [0,0,1,2,2,2,3,3,3,0]
@@ -26,10 +26,10 @@ document.addEventListener('keydown', (event) => {
         console.log('user hit key');
     }
     text.textContent = event.key
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'ArrowUp') {
         curs = ((curs - 1 + 4) % 4);
     }
-    if (event.key === 'ArrowUp') {
+    if (event.key === 'ArrowDown') {
         curs = ((curs + 1)%4);
     }
     console.log(curs)
@@ -39,21 +39,35 @@ document.addEventListener('keydown', (event) => {
 const ful = "\nX";
 const Em = "\nO";
 
-const loopmain = setInterval(() => {
-for (let i = 0;i < lines.length; i++) {//sets char spots to blank
-    lines[i].textContent = Em;
-}
-lines[curs].textContent = ful;
+let tracker = 0
 
-for (let i = 0;i < lines.length; i++) {//sets obj spots
-    let text = '';
-    for (let v = 0;v < 10; v++) {
-        if (i == obj[v]) {
-            text += 'X';
-        } else {
-            text += 'O';
+const loopmain = setInterval(() => {
+    tracker += 1 ;
+    for (let i = 0;i < lines.length; i++) {//sets char spots to blank
+        lines[i].textContent = Em;
+    }
+    lines[curs].textContent = ful;
+    for (let i = 0;i < lines.length; i++) {//sets obj spots
+        let text = '';
+        for (let v = 0;v < 10; v++) {
+            if (i == obj[v]) {
+                text += 'X';
+            } else {
+                text += 'O';
+            }
+        }
+        objl[i].textContent = text;
+    }
+    for (let i = 0;i< obj.length-1; i++) {
+        if (obj[i+1] === undefined) {
+            obj[i] = -1
+        }else{
+            obj[i] = obj[i+1]
         }
     }
-    objl[i].textContent = text;
-}
+    if ((tracker % 4)===1) {
+        obj[obj.length-1] = Math.floor(Math.random() * 4)
+    }else{
+        obj[obj.length-1] = -1
+    }
 }, (1000/tps))
