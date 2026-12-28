@@ -34,8 +34,8 @@ document.addEventListener('keydown', (event) => {
     console.log(lines)
 });
 
-const ful = "XXXXXX";
-const Em = "OOOOOO";
+const ful = "/nXXXXXX";
+const Em = "/nOOOOOO";
 
 const loopmain = setInterval(() => {
 for (let i = 0;i < lines.length; i++) {
