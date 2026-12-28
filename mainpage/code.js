@@ -1,5 +1,5 @@
 const title = document.querySelector("#title");
-const scoretext = document.querySelector("#scoreVAL")
+const scoretext = document.querySelector("#score")
 
 const l1 = document.querySelector('#line1')
 const l2 = document.querySelector('#line2')
@@ -18,8 +18,6 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {
         curs = ((curs + 1)%4);
     }
-    console.log(curs)
-    console.log(lines)
 });
 
 const ful = "\n⬛";
@@ -55,12 +53,12 @@ const loopmain = setInterval(() => {
     if ((tracker % 4)===1) {
         obj[obj.length-1] = Math.floor(Math.random() * 4)
         score += 1
-        scoretext.textContent = String(score)
+        scoretext.textContent = score
     }else{
         obj[obj.length-1] = -1
     }
     if (obj[1] == curs) {
         score = 0
-        scoretext.textContent = String(score)
+        scoretext.textContent = score
     }
 }, (1000/tps))
