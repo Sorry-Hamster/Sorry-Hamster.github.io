@@ -1,6 +1,5 @@
-const text = document.querySelector("#text");
-const but = document.querySelector("#btn");
 const title = document.querySelector("#title");
+const scoretext = document.querySelector("#scoreVAL")
 
 const l1 = document.querySelector('#line1')
 const l2 = document.querySelector('#line2')
@@ -8,23 +7,11 @@ const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
 const tps = 4;//how fast things move
 
-let obj = [0,0,1,2,2,2,3,3,3,0]
+let obj = [0,0,0,0,0,0,0,0,0,0,0,0]
 const objl = [document.querySelector('#objl1'),document.querySelector('#objl2'),document.querySelector('#objl3'),document.querySelector('#objl4')]
 let curs = 0
 
-but.addEventListener("click", () => {
-    text.textContent = "but hit";
-    text.style.color = "blue";
-    title.textContent = "still the MainPage";
-});
-
 document.addEventListener('keydown', (event) => {
-    console.log('key preesed ',event.key);
-    console.log('physical key code ', event.code);
-    if (event.key === 'Enter') {
-        console.log('user hit key');
-    }
-    text.textContent = event.key
     if (event.key === 'ArrowUp') {
         curs = ((curs - 1 + 4) % 4);
     }
@@ -43,7 +30,7 @@ let score = 0
 
 const loopmain = setInterval(() => {
     tracker += 1 ;
-    for (let i = 0;i < lines.length; i++) {//sets obj spots
+    for (let i = 0;i < objl.length; i++) {//sets obj spots
         let text = '';
         for (let v = 0;v < 10; v++) {
             if (i == obj[v]) {
@@ -68,10 +55,12 @@ const loopmain = setInterval(() => {
     if ((tracker % 4)===1) {
         obj[obj.length-1] = Math.floor(Math.random() * 4)
         score += 1
+        scoretext.textContent = score
     }else{
         obj[obj.length-1] = -1
     }
     if (obj[1] == curs) {
         score = 0
+        scoretext.textContent = score
     }
 }, (1000/tps))
