@@ -25,19 +25,19 @@ document.addEventListener('keydown', (event) => {
     }
     text.textContent = event.key
     if (event.key === 'ArrowDown') {
-        curs = ((curs - 1 + 4) % 4)
+        curs = ((curs - 1 + 4) % 4);
     }
     if (event.key === 'ArrowUp') {
-        curs = ((curs + 1)%4)
+        curs = ((curs + 1)%4);
     }
 });
 
-const ful = "XXXXXX"
-const Em = "OOOOOO"
+const ful = "XXXXXX";
+const Em = "OOOOOO";
 
 const loopmain = setInterval(() => {
 for (const key in lines) {
-    lines[key].textContent = Em
+    lines[key].textContent = Em;
 }
-lines[curs].textContent = ful
+lines[curs].textContent = ful;
 }, (1000/tps))
