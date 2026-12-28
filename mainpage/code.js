@@ -1,6 +1,16 @@
 const text = document.querySelector("#text");
 const but = document.querySelector("#btn");
 const title = document.querySelector("#title");
+
+const l1 = document.querySelector('#line1')
+const l2 = document.querySelector('#line2')
+const l3 = document.querySelector('#line3')
+const l4 = document.querySelector('#line4')
+const tps = 12;
+
+const lines = {0: l1, 1: l2, 2: l3, 3: l4}
+const curs = 0
+
 but.addEventListener("click", () => {
     text.textContent = "but hit";
     text.style.color = "blue";
@@ -14,4 +24,20 @@ document.addEventListener('keydown', (event) => {
         console.log('user hit key');
     }
     text.textContent = event.key
+    if (event.key = ArrowDown) {
+        curs = ((curs - 1)%4)
+    }
+    if (event.key = ArrowUp) {
+        curs = ((curs + 1)%4)
+    }
 });
+
+const ful = "XXXXXX"
+const Em = "OOOOOO"
+
+const loopmain = setInterval(() => {
+for (const key in lines) {
+    lines[key].textContent = Em
+}
+lines[curs].textContent = ful
+}, (1000/tps))
