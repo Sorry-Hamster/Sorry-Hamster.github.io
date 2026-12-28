@@ -6,7 +6,7 @@ const l1 = document.querySelector('#line1')
 const l2 = document.querySelector('#line2')
 const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
-const tps = 8;//how fast things move
+const tps = 5;//how fast things move
 
 let obj = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]//put how ever many as long as the rows will be
 const objl = [document.querySelector('#objl1'),document.querySelector('#objl2'),document.querySelector('#objl3'),document.querySelector('#objl4')]
@@ -52,7 +52,7 @@ const loopmain = setInterval(() => {
             obj[i] = obj[i+1]
         }
     }
-    if ((tracker % 3)===1) {
+    if ((tracker % 2)===1) {
         obj[obj.length-1] = Math.floor(Math.random() * 4)
         score += 1
         scoretext.textContent = score
