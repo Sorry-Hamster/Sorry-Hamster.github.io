@@ -8,7 +8,7 @@ const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
 const tps = 12;
 
-const lines = {0: l1, 1: l2, 2: l3, 3: l4}
+const lines = [l1, l2, l3, l4]
 let curs = 0
 
 but.addEventListener("click", () => {
