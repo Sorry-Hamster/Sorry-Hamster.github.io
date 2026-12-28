@@ -8,7 +8,7 @@ const l3 = document.querySelector('#line3')
 const l4 = document.querySelector('#line4')
 const tps = 8;//how fast things move
 
-let obj = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]//put how ever many as long as the rows will be
+let obj = [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]//put how ever many as long as the rows will be
 const objl = [document.querySelector('#objl1'),document.querySelector('#objl2'),document.querySelector('#objl3'),document.querySelector('#objl4')]
 let curs = 0
 
@@ -32,7 +32,7 @@ const loopmain = setInterval(() => {
     tracker += 1 ;
     for (let i = 0;i < objl.length; i++) {//sets obj spots
         let text = '';
-        for (let v = 0;v < 10; v++) {
+        for (let v = 0;v < obj.length-1; v++) {
             if (i == obj[v]) {
                 text += '🟥';
             } else {
@@ -52,7 +52,7 @@ const loopmain = setInterval(() => {
             obj[i] = obj[i+1]
         }
     }
-    if ((tracker % 4)===1) {
+    if ((tracker % 3)===1) {
         obj[obj.length-1] = Math.floor(Math.random() * 4)
         score += 1
         scoretext.textContent = score
