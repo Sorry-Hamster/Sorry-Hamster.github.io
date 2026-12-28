@@ -4,3 +4,4 @@ but.addEventListener("click", () => {
     text.textContent = "you clicked the button!";
     text.style.color = "blue";
 });
+//things
