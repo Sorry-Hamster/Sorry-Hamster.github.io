@@ -31,6 +31,7 @@ document.addEventListener('keydown', (event) => {
         curs = ((curs + 1)%4);
     }
     console.log(curs)
+    console.log(lines)
 });
 
 const ful = "XXXXXX";
