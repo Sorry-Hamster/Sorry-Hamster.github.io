@@ -61,7 +61,7 @@ const loopmain = setInterval(() => {
     }
     if (obj[1] == curs) {
         if (score > highscore) {
-            highscore === score;
+            highscore = score;
         }
         score = 0
         scoretext.textContent = score
